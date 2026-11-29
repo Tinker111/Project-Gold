@@ -3,6 +3,7 @@
   "name": "project-gold-orchestrator",
   "main": "src/index.ts",
   "compatibility_date": "2025-02-14",
+  "compatibility_flags": ["nodejs_compat"],
   "triggers": {
     "crons": ["0 */4 * * *"]
   },

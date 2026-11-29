@@ -35,21 +35,29 @@ let callSequenceCounter = 0;
  */
 function createResilientFacilitatorClient(facilitatorUrl: string): FacilitatorClient {
   const inner = new HTTPFacilitatorClient({ url: facilitatorUrl });
+  const baseMainnetKind = {
+    x402Version: 2 as const,
+    scheme: 'exact',
+    network: BASE_CHAIN_CAIP2 as `${string}:${string}`,
+  };
   return {
     verify: (payload, requirements) => inner.verify(payload, requirements),
     settle: (payload, requirements) => inner.settle(payload, requirements),
     getSupported: async () => {
       try {
-        return await inner.getSupported();
+        const upstream = await inner.getSupported();
+        const hasBaseMainnet = upstream.kinds.some(
+          (k) => k.scheme === 'exact' && k.network === BASE_CHAIN_CAIP2
+        );
+        return hasBaseMainnet
+          ? upstream
+          : {
+              ...upstream,
+              kinds: [...upstream.kinds, baseMainnetKind],
+            };
       } catch {
         return {
-          kinds: [
-            {
-              x402Version: 2,
-              scheme: 'exact',
-              network: BASE_CHAIN_CAIP2,
-            },
-          ],
+          kinds: [baseMainnetKind],
           extensions: [],
           signers: {},
         };

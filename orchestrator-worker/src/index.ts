@@ -1,7 +1,26 @@
 import { Hono } from 'hono';
-import { ulid } from 'ulid';
 import { z } from 'zod';
 import { verifyHmacRequest } from './hmac.js';
+
+const CROCKFORD_32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+function generateUlid(nowMs: number = Date.now()): string {
+  let time = nowMs;
+  let timeChars = '';
+  for (let i = 0; i < 10; i++) {
+    timeChars = CROCKFORD_32[time % 32]! + timeChars;
+    time = Math.floor(time / 32);
+  }
+  const randBytes = new Uint8Array(16);
+  crypto.getRandomValues(randBytes);
+  let randChars = '';
+  for (let i = 0; i < 16; i++) {
+    randChars += CROCKFORD_32[randBytes[i]! % 32]!;
+  }
+  return timeChars + randChars;
+}
+
+const safeGlobalFetch: typeof fetch = (input, init) => globalThis.fetch(input, init);
 
 export interface OrchestratorBindings {
   DB: D1Database;
@@ -149,7 +168,7 @@ async function queryBaseUsdcBalance(
 export async function syncTreasuryAndQuotas(
   env: OrchestratorBindings,
   now: Date = new Date(),
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = safeGlobalFetch
 ): Promise<{ phase: 1 | 2; apifyRemainingUsd: number }> {
   const todayUtc = now.toISOString().slice(0, 10);
 
@@ -230,7 +249,7 @@ export async function syncTreasuryAndQuotas(
      ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`
   )
     .bind(
-      ulid(),
+      generateUlid(),
       now.toISOString(),
       phase,
       cumulativeApifyNetUsd,
@@ -301,7 +320,7 @@ export async function syncTreasuryAndQuotas(
 export async function runDeadToolReaper(
   env: OrchestratorBindings,
   now: Date = new Date(),
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = safeGlobalFetch
 ): Promise<string[]> {
   const cutoffIso = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -438,7 +457,7 @@ export async function runOrchestratorTick(
   } = {}
 ): Promise<DispatchedJob> {
   const now = options.now ?? new Date();
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl ?? safeGlobalFetch;
   const todayUtc = now.toISOString().slice(0, 10);
 
   // Priority 0: Treasury & Quota Sync + Midnight UTC 30-Day Reaper
@@ -527,7 +546,7 @@ export async function runOrchestratorTick(
           env.DB.prepare(
             `INSERT OR IGNORE INTO products (id, opportunity_id, slug, state, version, updated_at)
              VALUES (?1, ?2, ?3, 'BUILDING', '0.1.0', ?4)`
-          ).bind(ulid(), nextOpp.id, nextOpp.slug, now.toISOString()),
+          ).bind(generateUlid(), nextOpp.id, nextOpp.slug, now.toISOString()),
         ]);
       }
     }
@@ -561,7 +580,7 @@ export async function runOrchestratorTick(
   };
 }
 
-export function createOrchestratorApp(fetchImpl: typeof fetch = fetch): Hono<{
+export function createOrchestratorApp(fetchImpl: typeof fetch = safeGlobalFetch): Hono<{
   Bindings: OrchestratorBindings;
 }> {
   const app = new Hono<{ Bindings: OrchestratorBindings }>();
