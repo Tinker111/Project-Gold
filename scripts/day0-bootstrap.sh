@@ -8,6 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 if [[ -f "${REPO_ROOT}/.env.day0" ]]; then
+  sed -i 's/\r$//' "${REPO_ROOT}/.env.day0"
   # shellcheck disable=SC1091
   set -a && source "${REPO_ROOT}/.env.day0" && set +a
 fi

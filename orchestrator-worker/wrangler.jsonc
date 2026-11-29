@@ -7,8 +7,8 @@
     "crons": ["0 */4 * * *"]
   },
   "vars": {
-    "GITHUB_REPO_OWNER": "gold-utility-labs",
-    "GITHUB_REPO_NAME": "project-gold-factory",
+    "GITHUB_REPO_OWNER": "Tinker111",
+    "GITHUB_REPO_NAME": "Project-Gold",
     "GITHUB_WORKFLOW_FILE": "agent-cycle.yml",
     "GITHUB_REF": "main",
     "BASE_RPC_URL": "https://mainnet.base.org"
@@ -17,7 +17,7 @@
     {
       "binding": "DB",
       "database_name": "project-gold-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "c7b2e64f-3f49-4d0c-b42f-81628e0ae64a"
     }
   ]
 }

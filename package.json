@@ -4,6 +4,7 @@
   "private": true,
   "description": "Project Gold — Zero-Budget Autonomous AI Software Factory (Apify PPE + Cloudflare MCP/x402)",
   "type": "module",
+  "packageManager": "pnpm@12.21.0",
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=9.0.0"
