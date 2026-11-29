@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://project-gold-edge-gateway.workers.dev"
+      "url": "https://project-gold-edge-gateway.projectgold7.workers.dev"
     }
   ],
   "paths": {

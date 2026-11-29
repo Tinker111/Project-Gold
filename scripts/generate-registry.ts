@@ -44,11 +44,14 @@ async function main(): Promise<void> {
 
   const registryPath = generateEdgeGatewayRegistry(REPO_ROOT, items);
   for (const product of items) {
-    await runPublisherAgent({
+    const out = await runPublisherAgent({
       repoRoot: REPO_ROOT,
       product,
       allLiveProducts: items,
+      edgeGatewayBaseUrl: process.env.EDGE_GATEWAY_BASE_URL,
+      apifyToken: process.env.APIFY_TOKEN,
     });
+    console.log(`[generate-registry] Published ${product.slug}:`, JSON.stringify(out));
   }
 
   console.log(
