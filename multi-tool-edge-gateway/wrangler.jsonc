@@ -3,6 +3,7 @@
   "name": "project-gold-edge-gateway",
   "main": "src/index.ts",
   "compatibility_date": "2025-02-14",
+  "compatibility_flags": ["nodejs_compat"],
   "vars": {
     "FACILITATOR_URL": "https://x402.org/facilitator"
   },
