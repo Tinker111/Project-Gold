@@ -96,9 +96,9 @@ CREATE TABLE IF NOT EXISTS gateway_rate_limits (
 -- Seed canonical $0 Free-LLM Quota Buckets
 INSERT OR IGNORE INTO llm_quota_buckets (provider_id, model_primary, model_fallback, rpd_limit, rpd_used, tpm_limit, day_window)
 VALUES
-    ('gemini_free', 'gemini-2.5-pro', 'gemini-2.5-flash', 40, 0, 250000, date('now')),
+    ('gemini_free', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 40, 0, 250000, date('now')),
     ('cerebras_free', 'qwen-3-coder', 'llama-3.3-70b', 250, 0, 60000, date('now')),
-    ('groq_free', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 300, 0, 30000, date('now')),
+    ('groq_free', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 300, 0, 30000, date('now')),
     ('openrouter_free', 'openrouter/free', 'openrouter/free', 45, 0, 40000, date('now')),
     ('workers_ai', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct', 150, 0, 30000, date('now'));
 

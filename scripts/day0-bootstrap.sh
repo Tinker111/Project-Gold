@@ -33,6 +33,21 @@ if [[ ! "${BASE_PAYOUT_ADDRESS}" =~ ^0x[a-fA-F0-9]{40}$ ]] || [[ "${BASE_PAYOUT_
   exit 1
 fi
 
+# Normalize subdomain whether provided as "projectgold7" or "projectgold7.workers.dev"
+CF_SUBDOMAIN_CLEAN="${CLOUDFLARE_WORKERS_SUBDOMAIN%.workers.dev}"
+
+# Sync GITHUB_REPO_OWNER and GITHUB_REPO_NAME into orchestrator-worker/wrangler.jsonc
+if [[ -n "${GITHUB_REPO_OWNER:-}" ]] && [[ -n "${GITHUB_REPO_NAME:-}" ]]; then
+  node -e '
+    const fs = require("fs");
+    const p = process.argv[1];
+    let txt = fs.readFileSync(p, "utf8");
+    txt = txt.replace(/"GITHUB_REPO_OWNER":\s*"[^"]*"/, `"GITHUB_REPO_OWNER": "${process.env.GITHUB_REPO_OWNER}"`);
+    txt = txt.replace(/"GITHUB_REPO_NAME":\s*"[^"]*"/, `"GITHUB_REPO_NAME": "${process.env.GITHUB_REPO_NAME}"`);
+    fs.writeFileSync(p, txt);
+  ' "${REPO_ROOT}/orchestrator-worker/wrangler.jsonc"
+fi
+
 echo "==> [1/5] Creating Cloudflare D1 SQLite Ledger (project-gold-db) & applying schema..."
 D1_CREATE_JSON=$(npx wrangler d1 create project-gold-db 2>&1 || true)
 D1_ID=$(printf "%s" "${D1_CREATE_JSON}" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -n 1 || true)
@@ -49,8 +64,8 @@ echo "==> [2/5] Deploying Orchestrator (4h Cron) & Consolidated Edge Gateway..."
 pnpm --filter project-gold-orchestrator run deploy
 pnpm --filter project-gold-edge-gateway run deploy
 
-ORCH_URL="https://project-gold-orchestrator.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
-EDGE_URL="https://project-gold-edge-gateway.${CLOUDFLARE_WORKERS_SUBDOMAIN}.workers.dev"
+ORCH_URL="https://project-gold-orchestrator.${CF_SUBDOMAIN_CLEAN}.workers.dev"
+EDGE_URL="https://project-gold-edge-gateway.${CF_SUBDOMAIN_CLEAN}.workers.dev"
 HMAC_SECRET=$(openssl rand -hex 32)
 
 echo "==> [3/5] Injecting Cloudflare Worker Secrets..."
@@ -61,6 +76,7 @@ printf "%s" "${BASE_PAYOUT_ADDRESS}" | npx wrangler secret put BASE_PAYOUT_ADDRE
 printf "%s" "${BASE_PAYOUT_ADDRESS}" | npx wrangler secret put BASE_PAYOUT_ADDRESS --name project-gold-edge-gateway
 
 echo "==> [4/5] Injecting GitHub Actions Encrypted Secrets..."
+export GH_TOKEN="${GH_DISPATCH_PAT}"
 REPO_SLUG="${GITHUB_REPO_OWNER:-gold-utility-labs}/${GITHUB_REPO_NAME:-project-gold-factory}"
 gh secret set ORCHESTRATOR_HMAC_SECRET --repo "${REPO_SLUG}" --body "${HMAC_SECRET}"
 gh secret set ORCHESTRATOR_CALLBACK_URL --repo "${REPO_SLUG}" --body "${ORCH_URL}/v1/ci-report"
