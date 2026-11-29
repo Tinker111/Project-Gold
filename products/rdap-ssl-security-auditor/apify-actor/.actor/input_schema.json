@@ -1,0 +1,27 @@
+{
+  "title": "Domain RDAP, DNS, SSL & Security Header Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains to Audit",
+      "type": "array",
+      "description": "List of up to 20 registered domains or URLs to audit (first 2 delivered records per run are FREE).",
+      "editor": "stringList",
+      "default": ["cloudflare.com", "example.com"]
+    },
+    "includeDns": {
+      "title": "Include DNS / SPF / DMARC Audit",
+      "type": "boolean",
+      "description": "Query A, AAAA, MX, SPF, and DMARC records via DNS-over-HTTPS.",
+      "default": true
+    },
+    "checkSecurityTxt": {
+      "title": "Check /.well-known/security.txt",
+      "type": "boolean",
+      "description": "Verify RFC 9116 vulnerability disclosure policy presence.",
+      "default": true
+    }
+  },
+  "required": []
+}

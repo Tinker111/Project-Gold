@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "project-gold-edge-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-02-14",
+  "vars": {
+    "FACILITATOR_URL": "https://x402.org/facilitator"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "project-gold-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

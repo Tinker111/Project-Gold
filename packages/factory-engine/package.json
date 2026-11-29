@@ -1,0 +1,28 @@
+{
+  "name": "@gold/factory-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./llm/free-router": "./src/llm/free-router.ts",
+    "./gates/cfo-guard": "./src/gates/cfo-guard.ts",
+    "./gates/opportunity-compliance": "./src/gates/opportunity-compliance.ts",
+    "./gates/static-code-gate": "./src/gates/static-code-gate.ts",
+    "./gates/runtime-scrubber": "./src/gates/runtime-scrubber.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "typescript": "^5.7.2",
+    "ulid": "^2.3.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "vitest": "^3.0.5"
+  }
+}

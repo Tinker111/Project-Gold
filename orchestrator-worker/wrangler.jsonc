@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "project-gold-orchestrator",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-02-14",
+  "triggers": {
+    "crons": ["0 */4 * * *"]
+  },
+  "vars": {
+    "GITHUB_REPO_OWNER": "gold-utility-labs",
+    "GITHUB_REPO_NAME": "project-gold-factory",
+    "GITHUB_WORKFLOW_FILE": "agent-cycle.yml",
+    "GITHUB_REF": "main",
+    "BASE_RPC_URL": "https://mainnet.base.org"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "project-gold-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

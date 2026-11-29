@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat initialization fee per run.",
+    "eventPriceUsd": 0.005
+  },
+  "result-delivered": {
+    "eventTitle": "Valid structured record delivered",
+    "eventDescription": "Charged per validated output record written to the dataset (first 2 records per run are free).",
+    "eventPriceUsd": 0.004
+  }
+}

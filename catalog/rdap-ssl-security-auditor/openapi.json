@@ -1,0 +1,46 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Domain RDAP, DNS, SSL & HTTP Security Header Auditor API",
+    "version": "0.1.0",
+    "description": "Audits any B2B domain across IANA RDAP registration records, DNSSEC/SPF/DMARC via DNS-over-HTTPS, HTTPS reachability, HTTP security headers, and RFC 9116 security.txt into a deterministic 0-100 posture score."
+  },
+  "servers": [
+    {
+      "url": "https://project-gold-edge-gateway.workers.dev"
+    }
+  ],
+  "paths": {
+    "/tools/rdap-ssl-security-auditor/run": {
+      "post": {
+        "summary": "Execute Domain RDAP, DNS, SSL & HTTP Security Header Auditor API via x402 Base USDC",
+        "description": "Account-free micropayment endpoint ($0.005 USDC on Base eip155:8453).",
+        "responses": {
+          "200": {
+            "description": "Validated JSON records delivered"
+          },
+          "402": {
+            "description": "x402 Payment Required challenge header"
+          },
+          "503": {
+            "description": "Upstream timeout prior to settlement (0 charge)"
+          }
+        }
+      }
+    },
+    "/tools/rdap-ssl-security-auditor/mcp": {
+      "post": {
+        "summary": "Streamable HTTP MCP endpoint for Domain RDAP, DNS, SSL & HTTP Security Header Auditor API",
+        "description": "JSON-RPC 2.0 MCP server: initialize and tools/list are $0.00; tools/call settles via x402 Base USDC.",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC response"
+          },
+          "402": {
+            "description": "x402 Payment Required for tools/call"
+          }
+        }
+      }
+    }
+  }
+}

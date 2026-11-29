@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "rdap-ssl-security-auditor",
+  "title": "Domain RDAP, DNS, SSL & HTTP Security Header Auditor API",
+  "description": "Audits B2B domains across IANA RDAP registration records, DNSSEC/SPF/DMARC, HTTPS reachability, HTTP security headers, and RFC 9116 security.txt into a 0-100 posture score.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../../README.md",
+  "input": "./input_schema.json",
+  "usesStandbyMode": false
+}

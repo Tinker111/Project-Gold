@@ -1,0 +1,11 @@
+packages:
+  - "orchestrator-worker"
+  - "multi-tool-edge-gateway"
+  - "packages/*"
+  - "products/*"
+  - "products/*/apify-actor"
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
